@@ -64,7 +64,7 @@ class Grid:
             return False
         return self.cells[y][x] != "#"
 
-    def get_neighbors(self, x, y):
+    def get_neighbours(self, x, y):
         directions = [
             (0, -1),
             (0, 1),
@@ -72,14 +72,14 @@ class Grid:
             (1, 0),
         ]
 
-        neighbors = []
+        neighbours = []
         for dx, dy in directions:
             new_x = x + dx
             new_y = y + dy
 
             if self.is_walkable(new_x, new_y):
-                neighbors.append((new_x, new_y))
-        return neighbors
+                neighbours.append((new_x, new_y))
+        return neighbours
 
     def display(self):
         print("\nTERMINATOR 2 - SIMULATION ENVIRONMENT")
