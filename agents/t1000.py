@@ -1,3 +1,6 @@
+from ai.decision_making import StateMachine
+from ai.pathfinding import get_next_step
+
 class T1000:
     def __init__(self, x=18, y=18):
         self.name = "T1000 Adversary"
@@ -6,10 +9,17 @@ class T1000:
 
         self.health = 200
         self.energy = 100
-
-        self.state = "searching"
         self.damage = 10
         self.alive = True
+
+        self.ai = StateMachine(
+            "searching",
+            ["searching", "pursuing", "attacked", "destroyed"]
+        )
+
+    @property
+    def state(self):
+        return self.ai.get_state()
 
     def get_position(self):
         return self.x, self.y
@@ -21,36 +31,39 @@ class T1000:
 
     def choose_action(self, grid, john_position):
         if not self.alive:
+            self.ai.transition("destroyed")
             return None
         distance = self.calculate_distance(
-            self.get_position(), john_position
+            self.get_position(),
+            john_position
         )
         if distance <= 1:
-            self.state = "attacking"
+            self.ai.transition("attacking")
             return self.get_position()
+        self.ai.transition("pursuing")
 
-        neighbours = grid.get_neighbours(self.x, self.y)
-        if not neighbours:
-            return self.get_position()
-        self.state = "pursuing"
-
-        best_position = min(
-            neighbours,
-            key=lambda position: self.calculate_distance(
-                position, john_position
-            )
+        next_position = get_next_step(
+            grid,
+            self.get_position(),
+            john_position
         )
-        return best_position
+
+        if next_position is None:
+            self.ai.transition("searching")
+            return self.get_position()
+        return next_position
 
     def move(self, new_position):
         if new_position is None:
+            return
+        if new_position == self.get_position():
             return
         self.x, self.y = new_position
         if self.energy > 0:
             self.energy -= 1
 
     def attack(self, target):
-        if not self.alive:
+        if not self.alive or not target.alive:
             return
         distance = self.calculate_distance(
             self.get_position(),
@@ -58,15 +71,14 @@ class T1000:
         )
         if distance <= 1:
             target.take_damage(self.damage)
-            self.state = "attacking"
+            self.ai.transition("attacking")
             print("T-1000 attacked John Conner for", self.damage, "damage!")
 
     def take_damage(self, damage):
-        self.health -= damage
-        if self.health <= 0:
-            self.health = 0
+        self.health = max(0, self.health - damage)
+        if self.health == 0:
             self.alive = False
-            self.state = "destroyed"
+            self.ai.transition("destroyed")
 
     def __str__(self):
         return (
