@@ -1,5 +1,7 @@
 import unittest
+
 from simulation.statistics import SimulationStatistics
+from simulation.engine import SimulationEngine
 
 from environment.grid import Grid
 from agents.john_connor import JohnConnor
@@ -148,6 +150,62 @@ class TestAgentsAI(unittest.TestCase):
         stats = SimulationStatistics()
         stats.record_event("Simulation started")
         self.assertEqual(stats.events, ["Simulation started"])
+
+    def test_john_energy_recovery(self):
+        self.john.energy = 50
+        self.john.recover_energy(5)
+        self.assertEqual(self.john.energy, 55)
+
+    def test_t800_energy_recovery_limit(self):
+        self.t800.energy = 98
+        self.t800.recover_energy(5)
+        self.assertEqual(self.t800.energy, 100)
+
+    def test_destroyed_agent_cannot_recover_energy(self):
+        self.t1000.energy = 50
+        self.t1000.take_damage(200)
+        self.t1000.recover_energy(10)
+        self.assertEqual(self.t1000.energy, 50)
+
+    def test_john_death_ends_simulation(self):
+        stats = SimulationStatistics()
+        engine = SimulationEngine(
+            self.grid,
+            self.john,
+            self.t800,
+            self.t1000,
+            stats
+        )
+        self.john.take_damage(100)
+        engine.check_outcome()
+        self.assertFalse(engine.running)
+        self.assertIn("John Conner eliminated", engine.outcome)
+
+    def test_t1000_destruction_ends_simulation(self):
+        stats = SimulationStatistics()
+        engine = SimulationEngine(
+            self.grid,
+            self.john,
+            self.t800,
+            self.t1000,
+            stats
+        )
+        self.t1000.take_damage(200)
+        engine.check_outcome()
+        self.assertFalse(engine.running)
+        self.assertIn("T-1000 destroyed", engine.outcome)
+
+    def test_invalid_turn_limit(self):
+        stats = SimulationStatistics()
+        engine = SimulationEngine(
+            self.grid,
+            self.john,
+            self.t800,
+            self.t1000,
+            stats
+        )
+        with self.assertRaises(ValueError):
+            engine.run(maximum_turns=0)
 
 if __name__ == "__main__":
     unittest.main()
