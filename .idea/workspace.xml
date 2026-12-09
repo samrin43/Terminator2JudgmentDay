@@ -5,13 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7265bc73-118d-4343-bf6b-0c33bde47972" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/ai/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_decision_making.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/agents/john_connor.py" beforeDir="false" afterPath="$PROJECT_DIR$/agents/john_connor.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/agents/t1000.py" beforeDir="false" afterPath="$PROJECT_DIR$/agents/t1000.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/agents/t800.py" beforeDir="false" afterPath="$PROJECT_DIR$/agents/t800.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai/decision_making.py" beforeDir="false" afterPath="$PROJECT_DIR$/ai/decision_making.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/environment/grid.py" beforeDir="false" afterPath="$PROJECT_DIR$/environment/grid.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/simulation/engine.py" beforeDir="false" afterPath="$PROJECT_DIR$/simulation/engine.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/simulation/statistic.py" beforeDir="false" afterPath="$PROJECT_DIR$/simulation/statistics.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_agent_ai.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_agent_ai.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,61 +32,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000009981669" />
-      <entry key="MS500" value="1.0158431215156707" />
-      <entry key="S2" value="1.3631934246450195" />
-      <entry key="S5" value="1.8552638934921544" />
-      <entry key="S10" value="2.556156703974244" />
-      <entry key="S30" value="4.120786331506627" />
-      <entry key="S60" value="4.910266777635835" />
-      <entry key="M2" value="5.5761871126477685" />
-      <entry key="M5" value="10.162852500405128" />
-      <entry key="M10" value="25.369912279371285" />
-      <entry key="M15" value="42.71636059680731" />
-      <entry key="M30" value="90.29685710475839" />
-      <entry key="H1" value="178.48638102041693" />
-      <entry key="H2" value="348.87286655996434" />
-      <entry key="H4" value="608.2625712078155" />
-      <entry key="D1" value="1164.6325946338707" />
-      <entry key="W1" value="1327.863519721795" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000001432" />
+      <entry key="S30" value="1.0002765072737105" />
+      <entry key="S60" value="1.0626344526028886" />
+      <entry key="M2" value="2.1411654985292037" />
+      <entry key="M5" value="11.658612035481536" />
+      <entry key="M10" value="35.53901539685419" />
+      <entry key="M15" value="61.88354558301572" />
+      <entry key="M30" value="132.43121197224755" />
+      <entry key="H1" value="239.37576337597326" />
+      <entry key="H2" value="380.14023167288826" />
+      <entry key="H4" value="597.2759673937934" />
+      <entry key="D1" value="1715.1097666256678" />
+      <entry key="W1" value="2320.872701756984" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="4.9872029451475745E-115" />
-      <entry key="S5" value="1.9017035471544215E-46" />
-      <entry key="S10" value="1.3790226782771152E-23" />
-      <entry key="S30" value="2.3986467419215678E-8" />
-      <entry key="S60" value="1.5805770471622973E-4" />
-      <entry key="M2" value="0.015285279388097523" />
-      <entry key="M5" value="0.4020468131280057" />
-      <entry key="M10" value="1.758002642388936" />
-      <entry key="M15" value="3.2376452596902143" />
-      <entry key="M30" value="6.874113055214386" />
-      <entry key="H1" value="12.999169232845139" />
-      <entry key="H2" value="24.486286656479145" />
-      <entry key="H4" value="40.62902505874845" />
-      <entry key="D1" value="71.80782775593829" />
-      <entry key="W1" value="80.42733016773484" />
+      <entry key="S2" value="3.1653242247115266E-114" />
+      <entry key="S5" value="5.579375610469732E-46" />
+      <entry key="S10" value="3.290014035316616E-23" />
+      <entry key="S30" value="5.0690360119836205E-8" />
+      <entry key="S60" value="3.1969174552480827E-4" />
+      <entry key="M2" value="0.02643333741490671" />
+      <entry key="M5" value="0.43935032375050526" />
+      <entry key="M10" value="1.4988790712020752" />
+      <entry key="M15" value="2.6490560945053425" />
+      <entry key="M30" value="6.065775787284835" />
+      <entry key="H1" value="12.738161581988342" />
+      <entry key="H2" value="22.83100592301066" />
+      <entry key="H4" value="38.89982257016922" />
+      <entry key="D1" value="115.01807112348413" />
+      <entry key="W1" value="153.84753188635906" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5586435693541661" />
-      <entry key="MS500" value="0.9026795148395721" />
-      <entry key="S2" value="1.3145233365167779" />
-      <entry key="S5" value="1.8263232124581377" />
-      <entry key="S10" value="2.5364270405141296" />
-      <entry key="S30" value="4.110596435966955" />
-      <entry key="S60" value="4.904404992673224" />
-      <entry key="M2" value="5.587133456893319" />
-      <entry key="M5" value="10.551455573889282" />
-      <entry key="M10" value="27.09863956602141" />
-      <entry key="M15" value="45.915509303530264" />
-      <entry key="M30" value="97.12424850696931" />
-      <entry key="H1" value="191.43835904974418" />
-      <entry key="H2" value="373.31461324201297" />
-      <entry key="H4" value="648.8545589596284" />
-      <entry key="D1" value="1236.4293387109255" />
-      <entry key="W1" value="1408.2890685412858" />
+      <entry key="MS100" value="0.14161048566197482" />
+      <entry key="MS500" value="0.6764241155251373" />
+      <entry key="S2" value="0.906890328933143" />
+      <entry key="S5" value="0.9616607887129919" />
+      <entry key="S10" value="0.9806430485723499" />
+      <entry key="S30" value="0.9937819122902973" />
+      <entry key="S60" value="1.0596035079079258" />
+      <entry key="M2" value="2.1637194123465595" />
+      <entry key="M5" value="12.080411877171715" />
+      <entry key="M10" value="37.00098709576595" />
+      <entry key="M15" value="64.48552269774666" />
+      <entry key="M30" value="138.44303912987135" />
+      <entry key="H1" value="252.06366804838927" />
+      <entry key="H2" value="402.93045338780587" />
+      <entry key="H4" value="636.142749140793" />
+      <entry key="D1" value="1830.111495503753" />
+      <entry key="W1" value="2474.7170814947176" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -99,6 +101,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.Python tests in test_agent_ai.py.executor": "Run",
     "Python tests.Python tests in test_decision_making.py.executor": "Run",
     "Python tests.Python tests in test_pathfinding.py.executor": "Run",
     "Python.main.executor": "Run",
@@ -116,7 +119,7 @@
     "run.code.analysis.last.selected.profile": "pProject Default"
   }
 }]]></component>
-  <component name="RunManager" selected="Python tests.Python tests in test_decision_making.py">
+  <component name="RunManager" selected="Python.main">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="Terminator2JudgmentDay" />
       <option name="ENV_FILES" value="" />
@@ -140,6 +143,24 @@
       <option name="MODULE_MODE" value="false" />
       <option name="REDIRECT_INPUT" value="false" />
       <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Python tests in test_agent_ai.py" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="Terminator2JudgmentDay" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;$PROJECT_DIR$/tests/test_agent_ai.py&quot;" />
+      <option name="_new_targetType" value="&quot;PATH&quot;" />
       <method v="2" />
     </configuration>
     <configuration name="Python tests in test_decision_making.py" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
@@ -180,9 +201,10 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python tests.Python tests in test_decision_making.py" />
-        <item itemvalue="Python tests.Python tests in test_pathfinding.py" />
         <item itemvalue="Python.main" />
+        <item itemvalue="Python tests.Python tests in test_agent_ai.py" />
+        <item itemvalue="Python tests.Python tests in test_pathfinding.py" />
+        <item itemvalue="Python tests.Python tests in test_decision_making.py" />
       </list>
     </recent_temporary>
   </component>
@@ -201,7 +223,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796715825385</updated>
       <workItem from="1796715826547" duration="2519000" />
-      <workItem from="1796718379301" duration="24469000" />
+      <workItem from="1796718379301" duration="45382000" />
     </task>
     <servers />
   </component>
@@ -209,7 +231,7 @@
     <option name="version" value="3" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/Terminator2JudgmentDay$main.coverage" NAME="main Coverage Results" MODIFIED="1796740661428" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/Terminator2JudgmentDay$.coverage" NAME=" Coverage Results" MODIFIED="1796754745364" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Terminator2JudgmentDay$.coverage" NAME=" Coverage Results" MODIFIED="1796767708932" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Terminator2JudgmentDay$main.coverage" NAME="main Coverage Results" MODIFIED="1796799559144" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

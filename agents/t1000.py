@@ -14,7 +14,7 @@ class T1000:
 
         self.ai = StateMachine(
             "searching",
-            ["searching", "pursuing", "attacked", "destroyed"]
+            ["searching", "pursuing", "attacking", "destroyed"]
         )
 
     @property
@@ -54,13 +54,19 @@ class T1000:
         return next_position
 
     def move(self, new_position):
-        if new_position is None:
+        if not self.alive or new_position is None:
             return
         if new_position == self.get_position():
             return
+        if self.energy <= 0:
+            return
+
         self.x, self.y = new_position
-        if self.energy > 0:
-            self.energy -= 1
+        self.energy = max(0, self.energy - 1)
+
+    def recover_energy(self, amount=5):
+        if self.alive:
+            self.energy = min(100, self.energy + amount)
 
     def attack(self, target):
         if not self.alive or not target.alive:
@@ -75,10 +81,13 @@ class T1000:
             print("T-1000 attacked John Conner for", self.damage, "damage!")
 
     def take_damage(self, damage):
+        if not self.alive:
+            return
         self.health = max(0, self.health - damage)
         if self.health == 0:
             self.alive = False
             self.ai.transition("destroyed")
+            print("T-1000 has been destroyed!")
 
     def __str__(self):
         return (

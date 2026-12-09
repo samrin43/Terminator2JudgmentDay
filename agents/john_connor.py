@@ -79,20 +79,29 @@ class JohnConnor:
         )
 
     def move(self, new_position):
-        if new_position is None:
+        if not self.alive or new_position is None:
             return
         if new_position == self.get_position():
             return
-        self.x, self.y = new_position
 
-        if self.energy > 0:
-            self.energy -= 1
+        if self.energy <= 0:
+            return
+
+        self.x, self.y = new_position
+        self.energy = max(0, self.energy - 1)
+
+    def recover_energy(self, amount=5):
+        if self.alive:
+            self.energy = min(100, self.energy + amount)
 
     def take_damage(self, damage):
+        if not self.alive:
+            return
         self.health = max(0, self.health - damage)
         if self.health == 0:
             self.alive = False
             self.ai.transition("dead")
+            print("John Conner has been eliminated!")
 
     def __str__(self):
         return (
@@ -102,5 +111,3 @@ class JohnConnor:
             f"Energy: {self.energy} | "
             f"State: {self.state}"
         )
-
-

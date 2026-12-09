@@ -64,6 +64,21 @@ class Grid:
             return False
         return self.cells[y][x] != "#"
 
+    def is_position_occupied(self, x, y, agents):
+        for agent in agents:
+            if not agent.alive:
+                continue
+            if agent.get_position() == (x, y):
+                return True
+        return False
+
+    def can_agent_move(self, x, y, agents):
+        if not self.is_walkable(x, y):
+            return False
+        if self.is_position_occupied(x, y, agents):
+            return False
+        return True
+
     def get_neighbours(self, x, y):
         directions = [
             (0, -1),
