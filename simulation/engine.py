@@ -133,6 +133,8 @@ class SimulationEngine:
             self.outcome = "Simulation in progress"
 
     def run(self, maximum_turns=50):
+        if not isinstance(maximum_turns, int) or isinstance(maximum_turns, bool):
+            raise ValueError("Maximum turns must be a positive integer")
         if maximum_turns <= 0:
             raise ValueError(
                 "Maximum turns must be greater than zero"
@@ -143,8 +145,6 @@ class SimulationEngine:
         if self.running:
             self.outcome = "Maximum number of turns reached"
             self.running = False
-
-            self.statistics.record_event("Maximum turn limit reached")
 
         self.statistics.record_event("Simulation finished")
 

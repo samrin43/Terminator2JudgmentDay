@@ -1,12 +1,14 @@
 import unittest
 
-from simulation.statistics import SimulationStatistics
-from simulation.engine import SimulationEngine
-
 from environment.grid import Grid
+
 from agents.john_connor import JohnConnor
 from agents.t800 import T800
 from agents.t1000 import T1000
+
+from simulation.statistics import SimulationStatistics
+from simulation.engine import SimulationEngine
+
 
 class TestAgentsAI(unittest.TestCase):
     def setUp(self):
